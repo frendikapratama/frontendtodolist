@@ -6,42 +6,43 @@ import RescheduleMeetingForm from "./RescheduleMeetingForm";
 import CancelMeetingDialog from "./CancelMeetingDialog";
 
 const theme = {
-  panel: "bg-[#0f2c47]/50 border border-white/10",
-  headerRow: "bg-[#0c2338]",
-  headerBorder: "border-white/10",
-  rowHover: "hover:bg-white/5",
-  rowDivide: "divide-white/5",
-  iconBoxBg: "bg-teal-500/10 border border-teal-400/20 text-teal-300",
+  panel: "bg-white border border-slate-200/80",
+  headerRow: "bg-blue-700",
+  headerBorder: "border-blue-800",
+  rowHover: "hover:bg-slate-50",
+  rowDivide: "divide-slate-100",
+  iconBoxBg: "bg-blue-50 border border-blue-100 text-blue-600",
 };
 
-// Status badge dibuat custom (bukan daisyUI badge-*) biar selaras palet teal/blue
 const STATUS_STYLES = {
   scheduled: {
     label: "Scheduled",
-    className: "bg-blue-500/15 text-blue-300 border border-blue-500/20",
+    className: "bg-blue-50 text-blue-700 border border-blue-200",
     dot: "bg-blue-400",
   },
   in_progress: {
     label: "In Progress",
-    className: "bg-orange-500/15 text-orange-300 border border-orange-500/20",
+    className: "bg-amber-50 text-amber-700 border border-amber-200",
     dot: "bg-orange-400",
   },
   completed: {
     label: "Completed",
-    className: "bg-teal-500/15 text-teal-300 border border-teal-500/20",
+    className: "bg-emerald-50 text-emerald-700 border border-emerald-200",
     dot: "bg-teal-400",
   },
   cancelled: {
     label: "Cancelled",
-    className: "bg-rose-500/15 text-rose-300 border border-rose-500/20",
+    className: "bg-rose-50 text-rose-700 border border-rose-200",
     dot: "bg-rose-400",
   },
 };
 
-const StatusBadge = ({ status }) => {
+const StatusBadge = ({ status, language }) => {
+  const isIndonesian = language === "id";
+  const statusLabels = { scheduled: "Terjadwal", in_progress: "Sedang Berlangsung", completed: "Selesai", cancelled: "Dibatalkan" };
   const s = STATUS_STYLES[status] || {
-    label: status,
-    className: "bg-slate-500/15 text-slate-300 border border-slate-500/20",
+    label: isIndonesian ? (status || "Tidak diketahui") : status,
+    className: "bg-slate-100 text-slate-700 border border-slate-200",
     dot: "bg-slate-400",
   };
   return (
@@ -49,12 +50,13 @@ const StatusBadge = ({ status }) => {
       className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold ${s.className}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full ${s.dot}`}></span>
-      {s.label}
+      {isIndonesian ? (statusLabels[status] || s.label) : s.label}
     </span>
   );
 };
 
-const TableMeetingToday = ({ compact = false }) => {
+const TableMeetingToday = ({ compact = false, language = "en" }) => {
+  const isIndonesian = language === "id";
   const [selectedMeeting, setSelectedMeeting] = useState(null);
   const [modalType, setModalType] = useState(null);
 
@@ -74,8 +76,8 @@ const TableMeetingToday = ({ compact = false }) => {
     if (!type) return "";
 
     return type
-      .replace(/_/g, " ") // ganti underscore jadi spasi
-      .replace(/-/g, " ") // ganti dash jadi spasi
+      .replace(/_/g, " ")
+      .replace(/-/g, " ")
       .split(" ")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
       .join(" ");
@@ -126,17 +128,17 @@ const TableMeetingToday = ({ compact = false }) => {
           <div>
             <div className="flex items-center gap-2.5">
               <h2
-                className={`${sizing.titleText} text-white font-bold tracking-tight`}
+                className={`${sizing.titleText} text-slate-800 font-bold tracking-tight`}
               >
-                Today's Meeting Schedule
+                Jadwal Rapat Hari Ini
               </h2>
-              <span className="px-2.5 py-0.5 text-xs font-semibold bg-white/10 text-slate-300 rounded-full border border-white/5">
+              <span className="px-2.5 py-0.5 text-xs font-semibold bg-blue-50 text-blue-700 rounded-full border border-blue-100">
                 {meetings.length || 0} Total
               </span>
             </div>
             {!compact && (
-              <p className="text-sm text-slate-400 mt-0.5">
-                Monitor all conference room meetings scheduled for today.
+              <p className="text-sm text-slate-500 mt-0.5">
+                Pantau semua rapat ruang konferensi yang dijadwalkan hari ini.
               </p>
             )}
           </div>
@@ -145,41 +147,41 @@ const TableMeetingToday = ({ compact = false }) => {
 
       {/* Container Table */}
       <div
-        className={`backdrop-blur-md rounded-xl overflow-hidden transition-all duration-300 shadow-lg flex-1 min-h-0 flex flex-col ${theme.panel}`}
+        className={`backdrop-blur-md rounded-xl overflow-hidden transition-all duration-300 shadow-sm flex-1 min-h-0 flex flex-col ${theme.panel}`}
       >
         <div className="overflow-auto w-full flex-1 min-h-0">
           <table className="table w-full border-collapse text-left">
             <thead className={`sticky top-0 z-10 ${theme.headerRow}`}>
               <tr className={`border-b ${theme.headerBorder}`}>
                 <th
-                  className={`font-semibold texttracking-wider text-slate-300 ${sizing.cellPad} ${sizing.headText}`}
+                  className={`font-semibold texttracking-wider text-white ${sizing.cellPad} ${sizing.headText}`}
                 >
-                  Title
+                  {isIndonesian ? "Judul" : "Title"}
                 </th>
                 <th
-                  className={`font-semibold tracking-wider text-slate-300 ${sizing.cellPad} ${sizing.headText}`}
+                  className={`font-semibold tracking-wider text-white ${sizing.cellPad} ${sizing.headText}`}
                 >
-                  Room
+                  {isIndonesian ? "Ruangan" : "Room"}
                 </th>
                 <th
-                  className={`font-semibold tracking-wider text-slate-300 ${sizing.cellPad} ${sizing.headText}`}
+                  className={`font-semibold tracking-wider text-white ${sizing.cellPad} ${sizing.headText}`}
                 >
-                  Time
+                  {isIndonesian ? "Waktu" : "Time"}
                 </th>
                 <th
-                  className={`font-semibold tracking-wider text-slate-300 ${sizing.cellPad} ${sizing.headText}`}
+                  className={`font-semibold tracking-wider text-white ${sizing.cellPad} ${sizing.headText}`}
                 >
-                  Organizer
+                  {isIndonesian ? "Penyelenggara" : "Organizer"}
                 </th>
                 {!compact && (
                   <th
-                    className={`font-semibold tracking-wider text-slate-300 ${sizing.cellPad} ${sizing.headText}`}
+                    className={`font-semibold tracking-wider text-white ${sizing.cellPad} ${sizing.headText}`}
                   >
-                    Meeting Type
+                    {isIndonesian ? "Jenis Rapat" : "Meeting Type"}
                   </th>
                 )}
                 <th
-                  className={`font-semibold tracking-wider text-slate-300 ${sizing.cellPad} ${sizing.headText}`}
+                  className={`font-semibold tracking-wider text-white ${sizing.cellPad} ${sizing.headText}`}
                 >
                   Status
                 </th>
@@ -190,16 +192,16 @@ const TableMeetingToday = ({ compact = false }) => {
               {isLoading ? (
                 <tr>
                   <td colSpan={5} className="text-center py-12">
-                    <span className="loading loading-spinner loading-md text-white"></span>
+                    <span className="loading loading-spinner loading-md text-blue-600"></span>
                   </td>
                 </tr>
               ) : meetings.length === 0 ? (
                 <tr>
                   <td
                     colSpan={5}
-                    className="text-center py-12 text-slate-400 text-sm"
+                    className="text-center py-12 text-slate-500 text-sm"
                   >
-                    No meetings found for today.
+                    {isIndonesian ? "Tidak ada rapat untuk hari ini." : "No meetings found for today."}
                   </td>
                 </tr>
               ) : (
@@ -209,7 +211,7 @@ const TableMeetingToday = ({ compact = false }) => {
                     className={`transition-colors ${theme.rowHover}`}
                   >
                     <td
-                      className={`font-medium text-white ${sizing.cellPad} max-w-[350px]`}
+                      className={`font-medium text-slate-800 ${sizing.cellPad} max-w-[350px]`}
                       title={meeting.title}
                     >
                       <div
@@ -225,11 +227,8 @@ const TableMeetingToday = ({ compact = false }) => {
                     </td>
 
                     <td className={sizing.cellPad}>
-                      <div className="flex items-center gap-1.5 text-slate-200">
-                        <MapPin
-                          size={14}
-                          className="text-emerald-400 shrink-0"
-                        />
+                      <div className="flex items-center gap-1.5 text-slate-600">
+                        <MapPin size={14} className="text-blue-600 shrink-0" />
                         <span
                           className={`truncate wrap-break-word whitespace-normal max-w-[200px] ${sizing.bodyText}`}
                         >
@@ -239,9 +238,9 @@ const TableMeetingToday = ({ compact = false }) => {
                     </td>
 
                     <td className={sizing.cellPad}>
-                      <div className="flex flex-col text-slate-200 text-xs">
+                      <div className="flex flex-col text-slate-600 text-xs">
                         <span className="flex items-center gap-1 font-medium whitespace-nowrap">
-                          <Clock size={12} className="text-teal-300 shrink-0" />
+                          <Clock size={12} className="text-blue-600 shrink-0" />
                           {formatDateTime(meeting.startTime)} -{" "}
                           {formatTime(meeting.endTime)}
                         </span>
@@ -249,14 +248,14 @@ const TableMeetingToday = ({ compact = false }) => {
                     </td>
 
                     <td
-                      className={`text-slate-200 capitalize ${sizing.cellPad} ${sizing.bodyText}`}
+                      className={`text-slate-600 capitalize ${sizing.cellPad} ${sizing.bodyText}`}
                     >
                       {meeting.organizerId?.username || "-"}
                     </td>
 
                     {!compact && (
                       <td
-                        className={`text-slate-200 ${sizing.cellPad} ${sizing.bodyText}`}
+                        className={`text-slate-600 ${sizing.cellPad} ${sizing.bodyText}`}
                       >
                         {formatMeetingType(meeting.meetingType) || "-"}
                       </td>
@@ -264,7 +263,7 @@ const TableMeetingToday = ({ compact = false }) => {
 
                     <td className={sizing.cellPad}>
                       <div className="flex items">
-                        <StatusBadge status={meeting.status} />
+                        <StatusBadge status={meeting.status} language={language} />
                       </div>
                     </td>
                   </tr>
@@ -277,16 +276,16 @@ const TableMeetingToday = ({ compact = false }) => {
 
       {/* Main Modal untuk Edit/Reschedule/Cancel */}
       <dialog id="meetingManagementModal" className="modal">
-        <div className="modal-box w-11/12 max-w-xl bg-[#0f2c47] text-white rounded-2xl shadow-2xl border border-white/10">
-          <div className="flex justify-between items-center mb-6 pb-4 border-b border-white/10">
+        <div className="modal-box w-11/12 max-w-xl bg-white text-slate-800 rounded-2xl shadow-2xl border border-slate-200">
+          <div className="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
             <h3 className="font-bold text-xl">
-              {modalType === "edit" && "Update Meeting"}
-              {modalType === "reschedule" && "Reschedule Meeting"}
-              {modalType === "cancel" && "Cancel Meeting"}
+              {modalType === "edit" && (isIndonesian ? "Perbarui Rapat" : "Update Meeting")}
+              {modalType === "reschedule" && (isIndonesian ? "Jadwalkan Ulang Rapat" : "Reschedule Meeting")}
+              {modalType === "cancel" && (isIndonesian ? "Batalkan Rapat" : "Cancel Meeting")}
             </h3>
             <button
               onClick={closeModal}
-              className="btn btn-sm btn-circle btn-ghost text-slate-400 hover:text-white"
+              className="btn btn-sm btn-circle btn-ghost text-slate-500 hover:text-slate-800"
             >
               ✕
             </button>
@@ -310,7 +309,7 @@ const TableMeetingToday = ({ compact = false }) => {
         </div>
 
         <form method="dialog" className="modal-backdrop">
-          <button onClick={closeModal}>close</button>
+          <button onClick={closeModal}>{isIndonesian ? "Tutup" : "close"}</button>
         </form>
       </dialog>
     </div>

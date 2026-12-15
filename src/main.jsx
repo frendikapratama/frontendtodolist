@@ -4,6 +4,7 @@ import "./App.css";
 import App from "./App.jsx";
 import { Toaster } from "react-hot-toast";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import "@fontsource-variable/inter";
 
 const queryClient = new QueryClient();
 

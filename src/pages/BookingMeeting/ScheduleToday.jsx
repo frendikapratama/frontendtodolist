@@ -1,65 +1,141 @@
-import React, { useState, useRef, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
+import dayjs from "dayjs";
+import "dayjs/locale/id";
+import { Clock, MonitorPlay, Building2 } from "lucide-react";
+
 import GradientText from "../../components/ui/GradientText";
 import TableMeetingToday from "./MeetingManagement/Tablemeetingtoday";
-import dayjs from "dayjs";
-import { Calendar, Clock } from "lucide-react";
+import bgImage from "../../assets/bg.jpeg";
+import bgImageHeader from "../../assets/bg-header - Copy.jpeg";
+import logoPlanify from "../../assets/LogoPlanify.png";
+
+dayjs.locale("id");
 
 export default function ScheduleToday() {
-  const [time, setTime] = useState(dayjs().format("HH:mm:ss"));
+  const [now, setNow] = useState(() => dayjs());
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTime(dayjs().format("HH:mm:ss"));
+      setNow(dayjs());
     }, 1000);
 
     return () => clearInterval(timer);
   }, []);
 
   return (
-    <div className="h-screen w-screen max-h-screen overflow-hidden flex items-center justify-center bg-linear-to-tl from-[#1A3D64] to-[#1D546C] p-4 relative select-none">
-      {/* Background Neon Glow */}
-      <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] bg-cyan-400/10 rounded-full blur-[140px] pointer-events-none"></div>
-      <div className="absolute bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-teal-500/10 rounded-full blur-[140px] pointer-events-none"></div>
+    <main
+      className="relative h-dvh w-full overflow-hidden bg-cover bg-center bg-no-repeat font-sans text-slate-800"
+      style={{ backgroundImage: `url(${bgImage})` }}
+    >
+      {/* Background Overlay */}
+      <div className="pointer-events-none absolute inset-0 bg-slate-50/60" />
 
-      <h1 className="fixed bottom-4 right-4 text-xs text-blue-300 z-50">
-        © 2026 Developed by IT Aldo | PT. Alkindo Naratama Tbk. | All rights
-        reserved.
-      </h1>
+      {/* Main Container */}
+      <div className="relative z-10 flex h-full min-h-0 flex-col overflow-hidden bg-slate-50/60 p-3 sm:p-5">
+        <header className="relative flex w-full shrink-0 flex-col items-center overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xl lg:grid lg:grid-cols-[1.15fr_auto_1.15fr] lg:items-center">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] bg-size-[18px_18px] opacity-35" />
+          <div className="relative z-10 flex w-full flex-wrap items-center justify-between gap-4 px-6 py-4 lg:justify-start lg:gap-5">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-md ring-1 ring-slate-200/80">
+                <img
+                  src={logoPlanify}
+                  alt="Logo Planify"
+                  className="h-full w-full object-contain"
+                />
+              </div>
 
-      {/* Main Container Glassmorphism */}
-      <div className="backdrop-blur-3xl bg-white/2 border border-white/8 shadow-[0_24px_70px_-15px_rgba(0,0,0,0.9)] rounded-4xl p-6 w-full max-w-7xl h-full max-h-[90vh] flex flex-col justify-between overflow-hidden relative z-10">
-        {/* Top bar: logo + tanggal/jam */}
-        <div className="flex items-center justify-between px-2 pb-4 border-b border-white/5 shrink-0">
-          <div className="flex items-center gap-2">
-            <GradientText
-              colors={["#40ffaa", "#4079ff", "#40ffaa"]}
-              animationSpeed={3}
-              showBorder={false}
-              className="custom-class text-2xl font-black tracking-tight"
-            >
-              Planify
-            </GradientText>
-          </div>
-          <div className="flex items-center gap-4 text-xs font-semibold text-blue-200/60 tracking-wide">
-            <span className="flex items-center gap-1.5">
-              <Calendar size={14} className="text-teal-300/80" />
-              {dayjs().format("DD MMMM YYYY")}
-            </span>
-            <span className="flex items-center gap-1.5">
-              <Clock size={14} className="text-teal-300/80" />
-              {time}
-            </span>
-          </div>
-        </div>
+              <div>
+                <h1 className="text-2xl leading-none font-extrabold tracking-tight sm:text-3xl">
+                  <GradientText
+                    colors={["#40ffaa", "#4079ff", "#40ffaa"]}
+                    animationSpeed={4}
+                    showBorder={false}
+                    className="text-2xl font-extrabold tracking-tight sm:text-3xl"
+                  >
+                    Planify
+                  </GradientText>
+                </h1>
 
-        {/* Content Body Layout */}
-        <div className="flex flex-col lg:flex-row gap-6 px-2 pt-4 grow overflow-hidden h-full items-stretch">
-          {/* Kiri: Today's Meetings */}
-          <div className="grow flex-1 rounded-2xl  p-1 overflow-hidden h-full flex flex-col  m-0">
-            <TableMeetingToday compact />
+                <p className="mt-1 text-[11px] font-semibold tracking-wider text-blue-600 uppercase sm:text-xs">
+                  Rapat Cerdas, Kolaborasi Lebih Baik
+                </p>
+              </div>
+            </div>
+
+            <div className="hidden h-10 w-px bg-slate-200 xl:block" />
+
+            <div className="hidden flex-col xl:flex">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700 ring-1 ring-emerald-200/80">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                Papan Jadwal Langsung
+              </span>
+              <span className="mt-1 text-sm font-bold text-slate-700">
+                Jadwal Meeting Hari Ini
+              </span>
+            </div>
           </div>
-        </div>
+
+          <div className="relative z-10 flex w-full items-center justify-center border-t border-slate-100 px-6 py-3 lg:w-auto lg:border-t-0 lg:py-3">
+            <div className="flex items-center gap-4 rounded-2xl border border-blue-100 bg-linear-to-b from-slate-50 to-blue-50/60 px-6 py-2.5 shadow-inner">
+              <div className="hidden h-10 w-10 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm sm:flex">
+                <Clock className="h-5 w-5" />
+              </div>
+
+              <div className="text-center sm:text-left">
+                <div className="flex items-center justify-center gap-2 text-xs font-semibold text-slate-600 capitalize sm:justify-start sm:text-sm">
+                  <span>{now.format("dddd, D MMMM YYYY")}</span>
+                  <span className="rounded bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    WIB
+                  </span>
+                </div>
+
+                <div className="font-mono text-2xl font-extrabold tracking-wider text-blue-950 sm:text-3xl">
+                  {now.format("HH:mm:ss")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="relative z-10 flex h-28 w-full shrink-0 items-center justify-start overflow-hidden bg-blue-700 shadow-sm [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] sm:h-32 lg:ml-auto lg:h-32 lg:w-[410px] lg:[clip-path:polygon(14%_0,100%_0,100%_100%,0_100%)]">
+            <div
+              className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+              style={{ backgroundImage: `url(${bgImageHeader})` }}
+            />
+
+            <div className="absolute inset-0 bg-linear-to-r from-blue-800 via-blue-700/90 to-blue-900/30" />
+
+            <div className="relative z-10 w-full pr-6 pl-10 text-left text-white sm:pl-14">
+              <div className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-white/15 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider uppercase backdrop-blur-xs">
+                <Building2 className="h-3 w-3" />
+                Informasi Ruang Rapat
+              </div>
+              <p className="text-xs leading-snug font-bold tracking-wide drop-shadow sm:text-sm">
+                PT Alkindo Naratama Tbk.
+              </p>
+              <p className="text-[11px] font-medium text-blue-100 italic sm:text-xs">
+                Partnership Through Quality
+              </p>
+            </div>
+          </div>
+        </header>
+
+        <section className="flex min-h-0 flex-1 flex-col overflow-hidden px-1 pt-4">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-2 shadow-sm">
+            <TableMeetingToday compact language="id" />
+          </div>
+        </section>
+
+        <footer className="flex shrink-0 flex-col items-start justify-between gap-1 pt-2 pb-1 text-xs text-slate-500 sm:flex-row sm:items-center">
+          <span>
+            © 2026 Dikembangkan oleh IT Aldo | PT. Alkindo Naratama Tbk. | All
+            rights reserved.
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-[11px] text-slate-400">
+            <MonitorPlay className="h-3.5 w-3.5 text-blue-500" />
+            Planify Room Display
+          </span>
+        </footer>
       </div>
-    </div>
+    </main>
   );
 }
