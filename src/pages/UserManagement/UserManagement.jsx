@@ -606,10 +606,11 @@ export default function UserManagement() {
                     <label className="text-sm font-semibold text-slate-500">
                       Application Access
                     </label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                       {[
                         { id: "planify", label: "Planify" },
                         { id: "ticketra", label: "Ticketra" },
+                        { id: "joborder", label: "Job Order" },
                       ].map((app) => {
                         const isChecked = formData.canAccess.includes(app.id);
                         return (
